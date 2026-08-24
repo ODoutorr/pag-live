@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apoie o Canal - ODoutorr</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #9146FF;
+            --primary-hover: #a970ff;
+            --primary-glow: rgba(145, 70, 255, 0.4);
+            --bg-dark: #0e111a; 
+            --glass-bg: rgba(22, 27, 40, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-light: #ffffff;
+            --text-muted: #cbd5e1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(14, 17, 26, 0.5), rgba(14, 17, 26, 0.5)), url('Design sem nome (1).png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(145, 70, 255, 0.3);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: transform 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile h2 {
+            font-size: 26px;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            font-size: 1.2rem;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+        
+        .social-btn:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .highlight-card {
+            border: 1px solid rgba(145, 70, 255, 0.4);
+            background: linear-gradient(145deg, rgba(22, 27, 40, 0.8), rgba(145, 70, 255, 0.05));
+            text-align: center;
+        }
+        
+        .highlight-card h3 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .highlight-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 18px 24px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-link:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(145, 70, 255, 0.2);
+            background: rgba(30, 37, 56, 0.8);
+        }
+        
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .btn-icon {
+            font-size: 1.3rem;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .btn-featured {
+            background: linear-gradient(90deg, rgba(145, 70, 255, 0.15), rgba(145, 70, 255, 0.05));
+            border: 1px solid rgba(145, 70, 255, 0.5);
+            padding: 20px 24px;
+        }
+        
+        .btn-featured:hover {
+            background: linear-gradient(90deg, rgba(145, 70, 255, 0.3), rgba(145, 70, 255, 0.1));
+            border-color: var(--primary-hover);
+        }
+        
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .btn-title {
+            font-size: 1.05rem;
+            color: #fff;
+        }
+        
+        .btn-subtitle {
+            font-size: 0.8rem;
+            color: var(--primary-hover);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .pix-section {
+            text-align: center;
+            padding: 30px 24px;
+        }
+        
+        .pix-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .pix-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        .qr-link {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            margin-bottom: 24px;
+        }
+        
+        .qr-link:hover {
+            transform: scale(1.03);
+        }
+        
+        .qr-code {
+            width: 170px;
+            height: auto;
+            border-radius: 16px;
+            display: block;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.05);
+        }
+        
+        .pix-input-group {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .pix-key {
+            flex: 1;
+            padding: 14px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #fff;
+            border: none;
+            background: transparent;
+            text-overflow: ellipsis;
+            outline: none;
+        }
+        
+        .copy-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 24px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background-color: var(--primary-hover);
+            box-shadow: -5px 0 15px rgba(145, 70, 255, 0.3);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-bottom: 30px;
+            color: var(--text-muted);
+        }
+        
+        .footer p {
+            margin: 5px 0;
+            font-size: 0.85rem;
+            font-weight: 300;
+        }
+        
+        .footer .highlight {
+            color: var(--primary-hover);
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="profile fade-in">
+            <img src="20260503_050544_0000_with_bgc.png" alt="ODoutorr Avatar" class="avatar">
+            <h2>ODoutorr</h2>
+            <div class="social-links">
+                <a href="https://www.twitch.tv/odoutorr1" target="_blank" class="social-btn"><i class="fa-brands fa-twitch"></i></a>
+                <a href="https://www.tiktok.com/@odoutorr1" target="_blank" class="social-btn"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://youtube.com/@odoutorr" target="_blank" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="glass-panel highlight-card fade-in delay-1">
+            <h3>⭐ Apoie do seu jeito</h3>
+            <p>Seja assistindo às lives, compartilhando conteúdos, enviando presentes ou apenas participando do chat, toda forma de apoio faz diferença.</p>
+        </div>
+
+        <div class="links-wrapper">
+            <a href="https://www.twitch.tv/odoutorr1" target="_blank" class="btn-link btn-featured fade-in delay-2">
+                <div class="btn-content">
+                    <span class="btn-icon" style="color: var(--primary-hover);"><i class="fa-brands fa-twitch"></i></span>
+                    <div class="btn-text-group">
+                        <span class="btn-title">Assistir Live na Twitch</span>
+                        <span class="btn-subtitle">Venha fazer parte da comunidade</span>
+                    </div>
+                </div>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://store.steampowered.com/wishlist/id/odoutorr/?sort=dateadded" target="_blank" class="btn-link fade-in delay-2">
+                <div class="btn-content">
+                    <span class="btn-icon">🎮</span>
+                    <span class="btn-title">Lista de Desejos Steam</span>
+                </div>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://www.amazon.com.br/hz/wishlist/ls/1OG3KU66UPSCV?ref_=wl_share" target="_blank" class="btn-link fade-in delay-3">
+                <div class="btn-content">
+                    <span class="btn-icon">📦</span>
+                    <span class="btn-title">Wishlist Amazon</span>
+                </div>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://www.paypal.com/donate/?business=josecsantos17@gmail.com&currency_code=BRL" target="_blank" class="btn-link fade-in delay-3">
+                <div class="btn-content">
+                    <span class="btn-icon">💙</span>
+                    <span class="btn-title">Apoiar via PayPal</span>
+                </div>
+                <span><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <div class="glass-panel pix-section fade-in delay-4">
+            <div class="pix-title"><i class="fa-brands fa-pix"></i> Apoie diretamente o canal</div>
+            <p class="pix-description">Todo valor recebido ajuda na produção de conteúdos, melhorias das lives e realização de eventos especiais para a comunidade.</p>
+            
+            <a href="https://midfielder.tv.br/odoutorr1" target="_blank" class="qr-link">
+                <img src="qrcode-midfielder.png" alt="QR Code PIX para Midfielder" class="qr-code">
+            </a>
+            
+            <div class="pix-input-group">
+                <input type="text" class="pix-key" value="c6d40ec6-20af-428a-a5f6-b9f7dba1459d" id="pixKey" readonly>
+                <button class="copy-btn" onclick="copiarPix()">Copiar</button>
+            </div>
+        </div>
+
+        <div class="footer fade-in delay-4">
+            <p>Obrigado por fazer parte desta jornada. 💜</p>
+            <p class="highlight">ODoutorr • Criando conteúdo com carinho para a comunidade</p>
+        </div>
+
+    </div>
+
+    <script>
+        function copiarPix() {
+            const inputPix = document.getElementById("pixKey");
+            inputPix.select();
+            inputPix.setSelectionRange(0, 99999); 
+            navigator.clipboard.writeText(inputPix.value);
+            
+            const botaoCopia = document.querySelector('.copy-btn');
+            const textoOriginal = botaoCopia.innerHTML;
+            
+            botaoCopia.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+            botaoCopia.style.backgroundColor = '#2ecc71';
+            
+            setTimeout(() => {
+                botaoCopia.innerHTML = textoOriginal;
+                botaoCopia.style.backgroundColor = 'var(--primary)';
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
